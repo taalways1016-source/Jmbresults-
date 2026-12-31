@@ -76,7 +76,7 @@ export function SessionsTab({
 
   return (
     <div className="space-y-6">
-      <form onSubmit={handleSave} className="rounded-xl bg-white/90 dark:bg-[#072863]/80 border border-sky-200 dark:border-cyan-400/35 p-5 space-y-4">
+      <form onSubmit={handleSave} className="rounded-xl bg-white/90 dark:bg-[#072863]/80 border border-sky-200 dark:border-cyan-400/35 p-3.5 sm:p-5 space-y-4">
         <h3 className="text-base font-bold text-[#072a66] dark:text-[#ffe799]">
           Create / Update Examination Session & Grading Policy
         </h3>
@@ -160,7 +160,7 @@ export function SessionsTab({
                     copy[idx] = { ...copy[idx], gradeUr: e.target.value };
                     setRules(copy);
                   }}
-                  className="w-24 h-9 px-2 rounded-lg bg-white dark:bg-[#0a3682] border border-sky-300 text-xs font-urdu-tight"
+                  className="w-20 sm:w-24 h-9 px-2 rounded-lg bg-white dark:bg-[#0a3682] border border-sky-300 text-xs font-urdu-tight shrink-0"
                   aria-label="Grade Urdu"
                 />
               </div>
@@ -189,7 +189,7 @@ export function SessionsTab({
         </div>
       </form>
 
-      <div className="overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
+      <div className="w-full max-w-full overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
         <table className="w-full text-xs">
           <thead className="bg-[#062d6e] text-[#ffe799] text-left">
             <tr>
@@ -319,11 +319,11 @@ export function ClassesSubjectsTab({
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <form onSubmit={handleAddClass} className="rounded-xl bg-white/90 dark:bg-[#072863]/80 border border-sky-200 dark:border-cyan-400/35 p-5 space-y-3">
+        <form onSubmit={handleAddClass} className="rounded-xl bg-white/90 dark:bg-[#072863]/80 border border-sky-200 dark:border-cyan-400/35 p-3.5 sm:p-5 space-y-3">
           <h3 className="text-base font-bold text-[#072a66] dark:text-[#ffe799]">
             Add Class / Degree
           </h3>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input
               type="text"
               placeholder="Code (e.g. DN1)"
@@ -343,7 +343,7 @@ export function ClassesSubjectsTab({
               placeholder="Class Name (e.g. Dars-e-Nizami)"
               value={clsName}
               onChange={(e) => setClsName(e.target.value)}
-              className="h-10 px-3 rounded-lg bg-white dark:bg-[#0a3682] border border-sky-300 text-xs col-span-2"
+              className="h-10 px-3 rounded-lg bg-white dark:bg-[#0a3682] border border-sky-300 text-xs sm:col-span-2"
             />
             <input
               type="text"
@@ -366,15 +366,15 @@ export function ClassesSubjectsTab({
           </button>
         </form>
 
-        <form onSubmit={handleAddSubject} className="rounded-xl bg-white/90 dark:bg-[#072863]/80 border border-sky-200 dark:border-cyan-400/35 p-5 space-y-3">
+        <form onSubmit={handleAddSubject} className="rounded-xl bg-white/90 dark:bg-[#072863]/80 border border-sky-200 dark:border-cyan-400/35 p-3.5 sm:p-5 space-y-3">
           <h3 className="text-base font-bold text-[#072a66] dark:text-[#ffe799]">
             Add Subject to Class
           </h3>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <select
               value={subClassId || classes[0]?.id || ''}
               onChange={(e) => setSubClassId(e.target.value)}
-              className="h-10 px-3 rounded-lg bg-white dark:bg-[#0a3682] border border-sky-300 text-xs col-span-2"
+              className="h-10 px-3 rounded-lg bg-white dark:bg-[#0a3682] border border-sky-300 text-xs sm:col-span-2"
             >
               <option value="">Select Class</option>
               {classes.map((c) => (
@@ -431,7 +431,7 @@ export function ClassesSubjectsTab({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
+        <div className="w-full max-w-full overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
           <table className="w-full text-xs">
             <thead className="bg-[#062d6e] text-[#ffe799] text-left">
               <tr>
@@ -466,7 +466,7 @@ export function ClassesSubjectsTab({
           </table>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
+        <div className="w-full max-w-full overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
           <table className="w-full text-xs">
             <thead className="bg-[#062d6e] text-[#ffe799] text-left">
               <tr>
@@ -682,7 +682,7 @@ export function StudentsRegistrationsTab({
         </button>
       </form>
 
-      <div className="overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
+      <div className="w-full max-w-full overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
         <table className="w-full text-xs">
           <thead className="bg-[#062d6e] text-[#ffe799] text-left">
             <tr>
@@ -862,7 +862,7 @@ export function EntriesRollTab({
         </button>
       </form>
 
-      <div className="overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
+      <div className="w-full max-w-full overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
         <table className="w-full text-xs">
           <thead className="bg-[#062d6e] text-[#ffe799] text-left">
             <tr>

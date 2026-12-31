@@ -222,7 +222,7 @@ export function AdminPanel({
   if (!user) {
     return (
       <div className="max-w-lg mx-auto px-4 py-14">
-        <div className="jmb-navy-gold-card rounded-3xl p-8 text-white text-center space-y-5">
+        <div className="jmb-navy-gold-card rounded-3xl p-5 sm:p-8 text-white text-center space-y-5">
           <OfficialCrest src={settings.customCrestUrl} size="xl" />
           <div className="space-y-1">
             <h1 className="font-display text-2xl font-bold text-[#ffe799]">
@@ -231,7 +231,7 @@ export function AdminPanel({
             <p className="text-xs text-sky-200">
               Restricted portal for authorized Examination Office administrators of Jamiah Muhammadia Badaria.
             </p>
-            <p dir="rtl" className="font-urdu-tight text-xl text-white pt-1">
+            <p dir="rtl" className="jmb-tagline-single font-urdu-tight text-xl text-white pt-1">
               {settings.tagline}
             </p>
           </div>
@@ -257,7 +257,7 @@ export function AdminPanel({
   if (!isAdmin) {
     return (
       <div className="max-w-lg mx-auto px-4 py-14">
-        <div className="jmb-navy-gold-card rounded-3xl p-8 text-white text-center space-y-4">
+        <div className="jmb-navy-gold-card rounded-3xl p-5 sm:p-8 text-white text-center space-y-4">
           <Shield className="w-12 h-12 text-amber-300 mx-auto" />
           <h1 className="font-display text-2xl font-bold text-[#ffe799]">Access Restricted</h1>
           <p className="text-sm text-sky-100">
@@ -383,18 +383,21 @@ export function AdminPanel({
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
         {/* Admin Header */}
-        <div className="bg-gradient-to-r from-[#04235c] via-[#0b459e] to-[#04235c] px-5 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-3 text-white">
-          <div className="flex items-center gap-3">
+        <div className="bg-gradient-to-r from-[#04235c] via-[#0b459e] to-[#04235c] px-4 sm:px-5 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-3 text-white">
+          <div className="flex items-center gap-3 min-w-0">
             <OfficialCrest src={localSettings.customCrestUrl} size="sm" showRibbonText={false} />
-            <div>
-              <h1 className="font-display text-lg sm:text-xl font-bold text-[#ffe799]">
+            <div className="min-w-0">
+              <h1 className="font-display text-base sm:text-xl font-bold text-[#ffe799] truncate">
                 JMB Results — Administration Panel
               </h1>
-              <p className="text-xs text-sky-200">
-                Signed in as {user.email} · {localSettings.tagline}
+              <p className="text-xs text-sky-200 break-all sm:break-normal">
+                Signed in as {user.email} ·{' '}
+                <span dir="rtl" className="jmb-tagline-single font-urdu-tight text-sm text-[#ffe799]">
+                  {localSettings.tagline}
+                </span>
               </p>
             </div>
           </div>
@@ -425,7 +428,7 @@ export function AdminPanel({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
           {/* Sidebar */}
-          <aside className="lg:col-span-3 xl:col-span-2 bg-[#052359] text-white p-3 space-y-1 border-b lg:border-b-0 lg:border-r border-[#e4bd5d]/40">
+          <aside className="lg:col-span-3 xl:col-span-2 min-w-0 bg-[#052359] text-white p-2.5 sm:p-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1 border-b lg:border-b-0 lg:border-r border-[#e4bd5d]/40">
             {NAV_TABS.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -437,7 +440,7 @@ export function AdminPanel({
                     setTab(item.id);
                     setPreviewResult(null);
                   }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold text-left transition-colors cursor-pointer ${
+                  className={`w-full flex items-center gap-2 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-lg text-xs font-semibold text-left transition-colors cursor-pointer min-w-0 ${
                     active
                       ? 'jmb-nav-active'
                       : 'text-sky-100 hover:bg-white/10 hover:text-[#ffe799]'
@@ -451,7 +454,7 @@ export function AdminPanel({
           </aside>
 
           {/* Main Admin Workspace */}
-          <div className="lg:col-span-9 xl:col-span-10 p-5 text-[#07224d] dark:text-sky-50 overflow-x-hidden">
+          <div className="lg:col-span-9 xl:col-span-10 min-w-0 p-3.5 sm:p-5 text-[#07224d] dark:text-sky-50 overflow-x-hidden">
             {tab === 'dashboard' && (
               <div className="space-y-6">
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -544,16 +547,16 @@ export function AdminPanel({
                       {activeClassSubjects.map((sub) => (
                         <div
                           key={sub.id}
-                          className="grid grid-cols-12 items-center gap-3 p-2.5 rounded-lg bg-sky-50/70 dark:bg-[#0a3682]/60 border border-sky-200/70 dark:border-cyan-400/25 text-xs"
+                          className="grid grid-cols-1 sm:grid-cols-12 items-start sm:items-center gap-2 sm:gap-3 p-2.5 rounded-lg bg-sky-50/70 dark:bg-[#0a3682]/60 border border-sky-200/70 dark:border-cyan-400/25 text-xs"
                         >
-                          <div className="col-span-6">
+                          <div className="sm:col-span-6 min-w-0">
                             <p className="font-bold">{sub.name}</p>
                             <p dir="rtl" className="font-urdu-tight opacity-85">{sub.nameUr}</p>
                           </div>
-                          <div className="col-span-3 font-mono-num text-right">
+                          <div className="sm:col-span-3 font-mono-num sm:text-right">
                             Max: {sub.maxMarks} · Pass: {sub.passingMarks}
                           </div>
-                          <div className="col-span-3">
+                          <div className="sm:col-span-3 w-full">
                             <input
                               type="number"
                               min={0}
@@ -628,7 +631,7 @@ export function AdminPanel({
                     <OfficialResultCard result={previewResult} settings={localSettings} />
                   </div>
                 ) : (
-                  <div className="overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
+                  <div className="w-full max-w-full overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
                     <table className="w-full text-xs">
                       <thead className="bg-[#062d6e] text-[#ffe799] text-left">
                         <tr>
@@ -951,7 +954,7 @@ export function AdminPanel({
                     <Download className="w-4 h-4" /> Export Full JSON Backup
                   </button>
                 </div>
-                <div className="overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
+                <div className="w-full max-w-full overflow-x-auto rounded-xl border border-sky-200 dark:border-cyan-400/30">
                   <table className="w-full text-xs">
                     <thead className="bg-[#062d6e] text-[#ffe799] text-left">
                       <tr>
@@ -1093,9 +1096,9 @@ export function AdminPanel({
                 <div className="rounded-xl border border-sky-200 dark:border-cyan-400/30 p-4 bg-white/85 dark:bg-[#072458]/80 space-y-2 text-xs">
                   <p className="font-bold">Primary Super Admin: <span className="font-mono-num">{BOOTSTRAP_ADMIN_EMAIL}</span></p>
                   {admins.map((a) => (
-                    <div key={a.uid} className="flex items-center justify-between border-t border-sky-200/40 pt-2">
-                      <span>{a.displayName} ({a.email}) · <strong>{a.role}</strong></span>
-                      <span className="font-mono-num opacity-75">{a.uid}</span>
+                    <div key={a.uid} className="flex flex-wrap items-center justify-between gap-2 border-t border-sky-200/40 pt-2">
+                      <span className="break-all sm:break-normal">{a.displayName} ({a.email}) · <strong>{a.role}</strong></span>
+                      <span className="font-mono-num opacity-75 break-all">{a.uid}</span>
                     </div>
                   ))}
                 </div>

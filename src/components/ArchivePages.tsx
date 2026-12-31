@@ -70,19 +70,19 @@ export function PreviousResultsView({
   }, []);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
-        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-6 py-4 border-b-2 border-[#e4bd5d] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-white">
-            <History className="w-6 h-6 text-[#ffe073]" />
-            <h1 className="font-display text-xl sm:text-2xl font-bold">Previous Results</h1>
+        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 sm:px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-white min-w-0">
+            <History className="w-5 h-5 sm:w-6 sm:h-6 text-[#ffe073] shrink-0" />
+            <h1 className="font-display text-xl sm:text-2xl font-bold truncate">Previous Results</h1>
           </div>
-          <span dir="rtl" className="font-urdu-tight text-2xl text-[#ffe799]">
+          <span dir="rtl" className="font-urdu-tight text-xl sm:text-2xl text-[#ffe799] shrink-0">
             گزشتہ نتائج
           </span>
         </div>
 
-        <form onSubmit={handleSearch} className="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+        <form onSubmit={handleSearch} className="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
           <label className="space-y-1 text-xs font-semibold text-[#072a66] dark:text-sky-100">
             <span>Year</span>
             <select
@@ -148,7 +148,7 @@ export function PreviousResultsView({
           </button>
         </form>
 
-        <div className="px-6 pb-6 overflow-x-auto">
+        <div className="w-full max-w-full px-3 sm:px-6 pb-5 sm:pb-6 overflow-x-auto">
           {loading ? (
             <div className="py-10 text-center text-sm text-[#0d356e] dark:text-sky-200">
               Loading published records...
@@ -252,14 +252,14 @@ export function VerificationView({ initialCode }: { initialCode?: string }) {
   }, [initialCode]);
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="w-full max-w-3xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
-        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-6 py-4 border-b-2 border-[#e4bd5d] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-white">
-            <ShieldCheck className="w-6 h-6 text-[#ffe073]" />
-            <h1 className="font-display text-xl sm:text-2xl font-bold">Result Verification</h1>
+        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 sm:px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-white min-w-0">
+            <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-[#ffe073] shrink-0" />
+            <h1 className="font-display text-xl sm:text-2xl font-bold truncate">Result Verification</h1>
           </div>
-          <span dir="rtl" className="font-urdu-tight text-2xl text-[#ffe799]">
+          <span dir="rtl" className="font-urdu-tight text-xl sm:text-2xl text-[#ffe799] shrink-0">
             نتیجہ تصدیق
           </span>
         </div>
@@ -269,7 +269,7 @@ export function VerificationView({ initialCode }: { initialCode?: string }) {
             e.preventDefault();
             void runVerify(code);
           }}
-          className="p-6 space-y-4"
+          className="p-4 sm:p-6 space-y-4"
         >
           <p className="text-sm text-[#0d356e] dark:text-sky-100">
             Scan the QR code printed on any official Jamiah Muhammadia Badaria result card or enter its unique verification code below.
@@ -301,7 +301,7 @@ export function VerificationView({ initialCode }: { initialCode?: string }) {
       </div>
 
       {record && (
-        <div className="jmb-navy-gold-card rounded-2xl p-6 text-white space-y-4">
+        <div className="jmb-navy-gold-card rounded-2xl p-4 sm:p-6 text-white space-y-4">
           <div className="flex items-center gap-3 border-b border-emerald-400/40 pb-4">
             <CheckCircle2 className="w-8 h-8 text-emerald-300 shrink-0" />
             <div>
@@ -357,19 +357,19 @@ export function VerificationView({ initialCode }: { initialCode?: string }) {
 
 export function PositionHoldersView({ holders }: { holders: PositionHolderRecord[] }) {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
-        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-6 py-4 border-b-2 border-[#e4bd5d] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-white">
-            <Trophy className="w-6 h-6 text-[#ffe073]" />
-            <h1 className="font-display text-xl sm:text-2xl font-bold">Top Position Holders</h1>
+        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 sm:px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-white min-w-0">
+            <Trophy className="w-5 h-5 sm:w-6 sm:h-6 text-[#ffe073] shrink-0" />
+            <h1 className="font-display text-xl sm:text-2xl font-bold truncate">Top Position Holders</h1>
           </div>
-          <span dir="rtl" className="font-urdu-tight text-2xl text-[#ffe799]">
+          <span dir="rtl" className="font-urdu-tight text-xl sm:text-2xl text-[#ffe799] shrink-0">
             پوزیشن ہولڈرز
           </span>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {holders.length === 0 ? (
             <p className="py-12 text-center text-sm text-[#0d356e] dark:text-sky-200">
               No finalized position holders have been officially published yet.
@@ -406,19 +406,19 @@ export function PositionHoldersView({ holders }: { holders: PositionHolderRecord
 
 export function GazetteView({ gazettes }: { gazettes: GazetteRecord[] }) {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
-        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-6 py-4 border-b-2 border-[#e4bd5d] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-white">
-            <FileText className="w-6 h-6 text-[#ffe073]" />
-            <h1 className="font-display text-xl sm:text-2xl font-bold">Published Result Gazette</h1>
+        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 sm:px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-white min-w-0">
+            <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-[#ffe073] shrink-0" />
+            <h1 className="font-display text-xl sm:text-2xl font-bold truncate">Published Result Gazette</h1>
           </div>
-          <span dir="rtl" className="font-urdu-tight text-2xl text-[#ffe799]">
+          <span dir="rtl" className="font-urdu-tight text-xl sm:text-2xl text-[#ffe799] shrink-0">
             نتیجہ گزٹ
           </span>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {gazettes.length === 0 ? (
             <p className="py-12 text-center text-sm text-[#0d356e] dark:text-sky-200">
               No result gazettes have been officially published yet.
@@ -468,19 +468,19 @@ export function GazetteView({ gazettes }: { gazettes: GazetteRecord[] }) {
 
 export function ContactHelpView({ settings }: { settings: PortalSettings }) {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
-        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-6 py-4 border-b-2 border-[#e4bd5d] flex items-center justify-between gap-2">
+        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 sm:px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
           <h1 className="font-display text-xl sm:text-2xl font-bold text-white">
             Contact & Examination Help
           </h1>
-          <span dir="rtl" className="font-urdu-tight text-2xl text-[#ffe799]">
+          <span dir="rtl" className="font-urdu-tight text-xl sm:text-2xl text-[#ffe799] shrink-0">
             رابطہ اور رہنمائی
           </span>
         </div>
 
-        <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div className="flex flex-col items-center text-center gap-3">
+        <div className="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div className="flex flex-col items-center text-center gap-3 min-w-0">
             <OfficialCrest src={settings.customCrestUrl} size="xl" />
             <h2 className="font-display text-2xl font-bold text-[#072a66] dark:text-[#ffe799]">
               {settings.siteName}
@@ -489,7 +489,10 @@ export function ContactHelpView({ settings }: { settings: PortalSettings }) {
               {settings.institutionEn}
             </p>
             <p dir="rtl" className="font-urdu-tight text-xl font-bold text-[#072a66] dark:text-white">
-              {settings.institutionUr} · {settings.tagline}
+              {settings.institutionUr}
+            </p>
+            <p dir="rtl" className="jmb-tagline-single font-urdu-tight text-lg font-bold text-[#0b3e91] dark:text-[#ffe799]">
+              {settings.tagline}
             </p>
           </div>
 

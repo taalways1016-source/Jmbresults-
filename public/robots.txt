@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
-Sitemap: https://ais-pre-22l3vjhqvtd6omuenj55an-600738350037.asia-southeast1.run.app/sitemap.xml
+Sitemap: https://jmbresults.taalways1016.workers.dev/sitemap.xml

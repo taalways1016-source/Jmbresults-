@@ -9,10 +9,10 @@ interface OfficialCrestProps {
 }
 
 const SIZE_MAP = {
-  sm: 'w-11 h-11',
-  md: 'w-16 h-16',
-  lg: 'w-24 h-24 sm:w-28 sm:h-28',
-  xl: 'w-28 h-28 sm:w-32 sm:h-32',
+  sm: 'w-10 h-10 sm:w-11 sm:h-11',
+  md: 'w-14 h-14 sm:w-16 sm:h-16',
+  lg: 'w-14 h-14 min-[375px]:w-16 min-[375px]:h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28',
+  xl: 'w-24 h-24 sm:w-28 sm:h-28',
 };
 
 export function OfficialCrest({

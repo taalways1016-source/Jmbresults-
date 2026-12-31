@@ -27,6 +27,61 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'seo-xml-content-type',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const pathname = (req.url || '').split('?')[0];
+            if (pathname === '/sitemap.xml') {
+              const filePath = path.resolve(__dirname, 'public/sitemap.xml');
+              if (fs.existsSync(filePath)) {
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+                res.setHeader('Cache-Control', 'public, max-age=3600');
+                fs.createReadStream(filePath).pipe(res);
+                return;
+              }
+            }
+            if (pathname === '/robots.txt') {
+              const filePath = path.resolve(__dirname, 'public/robots.txt');
+              if (fs.existsSync(filePath)) {
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+                res.setHeader('Cache-Control', 'public, max-age=3600');
+                fs.createReadStream(filePath).pipe(res);
+                return;
+              }
+            }
+            next();
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const pathname = (req.url || '').split('?')[0];
+            if (pathname === '/sitemap.xml') {
+              const filePath = path.resolve(__dirname, 'dist/sitemap.xml');
+              if (fs.existsSync(filePath)) {
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+                res.setHeader('Cache-Control', 'public, max-age=3600');
+                fs.createReadStream(filePath).pipe(res);
+                return;
+              }
+            }
+            if (pathname === '/robots.txt') {
+              const filePath = path.resolve(__dirname, 'dist/robots.txt');
+              if (fs.existsSync(filePath)) {
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+                res.setHeader('Cache-Control', 'public, max-age=3600');
+                fs.createReadStream(filePath).pipe(res);
+                return;
+              }
+            }
+            next();
+          });
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.

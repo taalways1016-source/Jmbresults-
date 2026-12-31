@@ -78,10 +78,10 @@ export function CheckResultView({ sessions, classes, onResultFound }: SharedSear
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
-        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
-          <div>
+        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 sm:px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <h1 className="font-display text-xl sm:text-2xl font-bold text-white">
               Check Examination Result
             </h1>
@@ -94,7 +94,7 @@ export function CheckResultView({ sessions, classes, onResultFound }: SharedSear
           </span>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <label className="space-y-1.5 text-sm font-semibold text-[#072a66] dark:text-sky-100">
               <span>Examination Year</span>
@@ -170,7 +170,7 @@ export function CheckResultView({ sessions, classes, onResultFound }: SharedSear
           <button
             type="submit"
             disabled={loading}
-            className="jmb-btn-primary inline-flex items-center gap-2 px-8 py-3 rounded-xl text-sm font-bold cursor-pointer disabled:opacity-60"
+            className="jmb-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl text-sm font-bold cursor-pointer disabled:opacity-60"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
             <span>{loading ? 'Searching Database...' : 'Check Result'}</span>
@@ -245,10 +245,10 @@ export function TraceRecordView({ sessions, classes, onResultFound }: SharedSear
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
-        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
-          <div>
+        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 sm:px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <h1 className="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
               <UserCheck className="w-6 h-6 text-[#ffe073]" />
               Trace Your Record
@@ -263,7 +263,7 @@ export function TraceRecordView({ sessions, classes, onResultFound }: SharedSear
           </span>
         </div>
 
-        <form onSubmit={handleTrace} className="p-6 space-y-5">
+        <form onSubmit={handleTrace} className="p-4 sm:p-6 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <label className="space-y-1.5 text-sm font-semibold text-[#072a66] dark:text-sky-100">
               <span>Student Name (English)</span>
@@ -356,7 +356,7 @@ export function TraceRecordView({ sessions, classes, onResultFound }: SharedSear
           <button
             type="submit"
             disabled={loading}
-            className="jmb-btn-primary inline-flex items-center gap-2 px-8 py-3 rounded-xl text-sm font-bold cursor-pointer disabled:opacity-60"
+            className="jmb-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl text-sm font-bold cursor-pointer disabled:opacity-60"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
             <span>Trace Record</span>
@@ -365,7 +365,7 @@ export function TraceRecordView({ sessions, classes, onResultFound }: SharedSear
       </div>
 
       {record && (
-        <div className="jmb-navy-gold-card rounded-2xl p-6 text-white space-y-5">
+        <div className="jmb-navy-gold-card rounded-2xl p-4 sm:p-6 text-white space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-300/25 pb-3">
             <div>
               <h2 className="font-display text-xl font-bold text-[#ffe799]">
@@ -425,11 +425,11 @@ export function TraceRecordView({ sessions, classes, onResultFound }: SharedSear
             )}
           </dl>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-2">
             <button
               type="button"
               onClick={() => openFullCard('preview')}
-              className="jmb-btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
+              className="jmb-btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
             >
               <Eye className="w-4 h-4" />
               <span>Preview Result Card</span>
@@ -437,7 +437,7 @@ export function TraceRecordView({ sessions, classes, onResultFound }: SharedSear
             <button
               type="button"
               onClick={() => openFullCard('download')}
-              className="jmb-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
+              className="jmb-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download Result Card</span>
@@ -477,24 +477,24 @@ export function RegistrationSearchView({ onResultFound }: Pick<SharedSearchProps
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
-        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-6 py-4 border-b-2 border-[#e4bd5d] flex items-center justify-between gap-2">
-          <div>
+        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 sm:px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <h1 className="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <UserPlus className="w-6 h-6 text-[#ffe073]" />
-              Registration Number Search
+              <UserPlus className="w-5 h-5 sm:w-6 sm:h-6 text-[#ffe073] shrink-0" />
+              <span>Registration Number Search</span>
             </h1>
             <p className="text-xs text-sky-200 mt-0.5">
               Find published examination history linked to a permanent registration number.
             </p>
           </div>
-          <span dir="rtl" className="font-urdu-tight text-2xl text-[#ffe799]">
+          <span dir="rtl" className="font-urdu-tight text-xl sm:text-2xl text-[#ffe799] shrink-0">
             رجسٹریشن تلاش
           </span>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 flex flex-col sm:flex-row gap-3">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 flex flex-col sm:flex-row gap-3">
           <input
             type="text"
             value={regNumber}
@@ -566,24 +566,24 @@ export function RollNumberSearchView({ onResultFound }: Pick<SharedSearchProps, 
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
-        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-6 py-4 border-b-2 border-[#e4bd5d] flex items-center justify-between gap-2">
-          <div>
+        <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 sm:px-6 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <h1 className="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <FileSpreadsheet className="w-6 h-6 text-[#ffe073]" />
-              Roll Number Search
+              <FileSpreadsheet className="w-5 h-5 sm:w-6 sm:h-6 text-[#ffe073] shrink-0" />
+              <span>Roll Number Search</span>
             </h1>
             <p className="text-xs text-sky-200 mt-0.5">
               Retrieve published examination records assigned to a roll number.
             </p>
           </div>
-          <span dir="rtl" className="font-urdu-tight text-2xl text-[#ffe799]">
+          <span dir="rtl" className="font-urdu-tight text-xl sm:text-2xl text-[#ffe799] shrink-0">
             رول نمبر تلاش
           </span>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 flex flex-col sm:flex-row gap-3">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 flex flex-col sm:flex-row gap-3">
           <input
             type="text"
             value={roll}
@@ -635,18 +635,18 @@ export function ResultSummaryCard({
 }) {
   const isPass = result.status === 'PASS';
   return (
-    <div className="jmb-navy-gold-card rounded-2xl p-6 text-white space-y-5">
+    <div className="jmb-navy-gold-card rounded-2xl p-4 sm:p-6 text-white space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-300/25 pb-4">
-        <div>
-          <p className="text-xs font-mono-num text-[#ffe073]">
+        <div className="min-w-0">
+          <p className="text-xs font-mono-num text-[#ffe073] break-words">
             Roll {result.rollNumber} · Reg {result.registrationNumber}
           </p>
-          <h3 className="text-xl font-bold mt-0.5">{result.studentName}</h3>
-          <p dir="rtl" className="font-urdu-tight text-2xl text-[#fff3c4]">
+          <h3 className="text-lg sm:text-xl font-bold mt-0.5 break-words">{result.studentName}</h3>
+          <p dir="rtl" className="font-urdu-tight text-xl sm:text-2xl text-[#fff3c4]">
             {result.studentNameUr} ولد {result.fatherNameUr}
           </p>
         </div>
-        <div className="text-right">
+        <div className="text-left sm:text-right">
           <p className="font-mono-num text-2xl font-bold text-[#ffe073]">
             {result.totalObtainedMarks} / {result.totalMaxMarks}
           </p>
@@ -680,11 +680,11 @@ export function ResultSummaryCard({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-3 pt-1">
+      <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
         <button
           type="button"
           onClick={() => onResultFound(result, 'preview')}
-          className="jmb-btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
+          className="jmb-btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
         >
           <Eye className="w-4 h-4" />
           <span>Preview Result Card</span>
@@ -692,7 +692,7 @@ export function ResultSummaryCard({
         <button
           type="button"
           onClick={() => onResultFound(result, 'download')}
-          className="jmb-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
+          className="jmb-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
         >
           <Download className="w-4 h-4" />
           <span>Download Result Card</span>

@@ -95,6 +95,19 @@ function JmbPortalApp() {
     }
   }, [darkMode]);
 
+  // Keep public views indexable and exclude admin/private views from search indexing
+  useEffect(() => {
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) {
+      robotsMeta.setAttribute(
+        'content',
+        route === 'admin'
+          ? 'noindex, nofollow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1'
+      );
+    }
+  }, [route]);
+
   // Listen to browser hash changes for QR code deep links
   useEffect(() => {
     const onHashChange = () => {
@@ -257,16 +270,16 @@ function JmbPortalApp() {
         )}
 
         {(route === 'result-preview' || route === 'download-card') && (
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+          <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
             {activeResult ? (
               <>
                 <div className="text-center space-y-1 print:hidden">
-                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#072a66] dark:text-[#ffe799]">
+                  <h1 className="font-display text-xl sm:text-3xl font-bold text-[#072a66] dark:text-[#ffe799]">
                     {route === 'download-card'
                       ? 'Download Official Result Card'
                       : 'Official Result Card Preview'}
                   </h1>
-                  <p className="text-xs sm:text-sm text-[#0d356e] dark:text-sky-200">
+                  <p className="text-xs sm:text-sm text-[#0d356e] dark:text-sky-200 break-words">
                     Preserved original Jamiah Muhammadia Badaria green-and-gold Urdu template · Verification ID:{' '}
                     <span className="font-mono-num font-bold">{activeResult.verificationCode}</span>
                   </p>
@@ -279,7 +292,7 @@ function JmbPortalApp() {
                 />
               </>
             ) : (
-              <div className="jmb-glass-panel rounded-2xl p-10 text-center space-y-4 max-w-xl mx-auto">
+              <div className="jmb-glass-panel rounded-2xl p-6 sm:p-10 text-center space-y-4 max-w-xl mx-auto">
                 <FileCheck2 className="w-12 h-12 text-[#0b4b9e] dark:text-[#ffe073] mx-auto" />
                 <h1 className="font-display text-2xl font-bold text-[#072a66] dark:text-white">
                   {route === 'download-card' ? 'Download Result Card' : 'Result Card Preview'}
@@ -290,7 +303,7 @@ function JmbPortalApp() {
                 <button
                   type="button"
                   onClick={() => handleNavigate('check-result')}
-                  className="jmb-btn-primary inline-flex items-center gap-2 px-7 py-3 rounded-xl text-sm font-bold cursor-pointer"
+                  className="jmb-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl text-sm font-bold cursor-pointer"
                 >
                   <Search className="w-4 h-4" />
                   Check Result Now

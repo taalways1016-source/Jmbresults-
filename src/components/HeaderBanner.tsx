@@ -75,33 +75,33 @@ export function HeaderBanner({
           aria-hidden="true"
         />
 
-        {/* Top-Right Compact Theme Toggle & Mobile Menu Button */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-3.5 lg:py-4">
-          <div className="flex items-center justify-between gap-3 sm:gap-4">
+        {/* Top Row: Official Crest, Bold JMB Results, Single-line Tagline, Controls */}
+        <div className="relative w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-2.5 pb-3 lg:py-4">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
             {/* Institutional Identity Lockup */}
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className="flex items-center gap-2.5 sm:gap-4 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl min-w-0"
+              className="flex items-center gap-2 sm:gap-4 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl min-w-0 flex-1"
             >
               <OfficialCrest src={settings.customCrestUrl} size="lg" />
 
-              <div className="flex flex-col lg:flex-row lg:items-center lg:gap-5 min-w-0">
-                {/* English Identity + Ornate Tagline Ribbon */}
-                <div className="flex flex-col items-start min-w-0">
-                  <div className="font-display font-bold text-[#072a66] dark:text-white leading-snug tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.8)] dark:drop-shadow-[0_2px_8px_rgba(0,12,40,0.8)]">
-                    <span className="block text-xl sm:text-3xl lg:text-[2.15rem] truncate">
+              <div className="flex flex-col lg:flex-row lg:items-center lg:gap-5 min-w-0 flex-1">
+                {/* English Identity + Single-line Ornate Tagline Ribbon */}
+                <div className="flex flex-col items-start min-w-0 w-full">
+                  <div className="font-display font-extrabold text-[#041f52] dark:text-white leading-tight tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] dark:drop-shadow-[0_2px_10px_rgba(0,12,40,0.9)] w-full min-w-0">
+                    <span className="block text-[1.35rem] min-[375px]:text-[1.6rem] sm:text-3xl lg:text-[2.35rem] leading-tight">
                       {settings.siteName}
                     </span>
-                    <span className="block text-xs sm:text-sm font-semibold text-[#0b3e91] dark:text-sky-200 leading-normal">
+                    <span className="block text-[11px] min-[375px]:text-xs sm:text-sm font-bold text-[#0b3e91] dark:text-sky-200 leading-snug truncate max-w-full">
                       {settings.institutionEn}
                     </span>
                   </div>
                   <div
                     dir="rtl"
-                    className="jmb-gold-ribbon mt-1.5 px-4 sm:px-5 py-0.5 rounded-full inline-flex items-center justify-center"
+                    className="jmb-gold-ribbon mt-1 px-2.5 min-[375px]:px-4 sm:px-5 py-0.5 rounded-full inline-flex items-center justify-center max-w-full"
                   >
-                    <span className="font-urdu-tight text-sm sm:text-base font-bold text-[#ffeaa3]">
+                    <span className="font-urdu-tight jmb-tagline-single text-[12.5px] min-[360px]:text-[14px] min-[375px]:text-[15px] sm:text-lg font-bold text-[#ffeaa3]">
                       {settings.tagline}
                     </span>
                   </div>
@@ -109,16 +109,16 @@ export function HeaderBanner({
 
                 {/* Vertical Divider (Desktop) */}
                 <div
-                  className="hidden lg:block w-[2px] h-20 bg-gradient-to-b from-transparent via-[#0b3b8c]/70 to-transparent dark:via-cyan-300/60"
+                  className="hidden lg:block w-[2px] h-20 bg-gradient-to-b from-transparent via-[#0b3b8c]/70 to-transparent dark:via-cyan-300/60 shrink-0"
                   aria-hidden="true"
                 />
 
                 {/* Urdu Identity */}
-                <div dir="rtl" className="hidden md:flex flex-col items-center lg:items-start">
-                  <span className="font-urdu-tight text-2xl lg:text-[2.3rem] font-bold text-[#072a66] dark:text-[#fff6d6] leading-snug drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+                <div dir="rtl" className="hidden lg:flex flex-col items-start shrink-0">
+                  <span className="font-urdu-tight text-[2.25rem] font-bold text-[#072a66] dark:text-[#fff6d6] leading-snug drop-shadow-[0_1px_0_rgba(255,255,255,0.85)] dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] whitespace-nowrap">
                     {settings.institutionUr}
                   </span>
-                  <span className="font-urdu-tight text-base lg:text-lg font-bold text-[#0c3f92] dark:text-sky-200 -mt-1">
+                  <span className="font-urdu-tight jmb-tagline-single text-lg font-bold text-[#0c3f92] dark:text-sky-200 -mt-1">
                     {settings.tagline}
                   </span>
                 </div>
@@ -126,13 +126,13 @@ export function HeaderBanner({
             </button>
 
             {/* Right Controls: Theme Toggle + Mobile Hamburger */}
-            <div className="flex items-center gap-2 shrink-0 self-start">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 self-start">
               <button
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                 title={darkMode ? 'Light Mode' : 'Dark Mode'}
-                className="h-10 px-3 rounded-lg bg-[#052968]/85 hover:bg-[#073a91] text-[#ffe799] border border-[#e4bd5d]/80 shadow-md flex items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-9 w-9 sm:h-10 sm:w-auto sm:px-3 rounded-lg bg-[#052968]/90 hover:bg-[#073a91] text-[#ffe799] border border-[#e4bd5d]/80 shadow-md flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                 <span className="hidden sm:inline">{darkMode ? 'Light' : 'Dark'}</span>
@@ -142,7 +142,7 @@ export function HeaderBanner({
                 type="button"
                 onClick={() => setMobileMenuOpen((v) => !v)}
                 aria-label="Toggle navigation menu"
-                className="lg:hidden h-10 w-10 rounded-lg bg-[#052968]/90 text-white border border-cyan-300/70 shadow-md flex items-center justify-center shrink-0 cursor-pointer"
+                className="lg:hidden h-9 w-9 sm:h-10 sm:w-10 rounded-lg bg-[#052968]/90 text-white border border-cyan-300/70 shadow-md flex items-center justify-center shrink-0 cursor-pointer"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -179,8 +179,8 @@ export function HeaderBanner({
         </div>
       </nav>
 
-      {/* Mobile Compact Bar (under 15% mobile height cap) */}
-      <div className="lg:hidden jmb-navbar px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      {/* Mobile Compact Bar */}
+      <div className="lg:hidden jmb-navbar w-full max-w-full px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         {NAV_ITEMS.slice(0, 6).map((item) => {
           const Icon = item.icon;
           const isActive = activeRoute === item.id;
@@ -202,7 +202,7 @@ export function HeaderBanner({
 
       {/* Mobile Full Slide-down Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#04235c] border-b-2 border-[#e4bd5d] shadow-2xl px-4 py-3 grid grid-cols-2 gap-2">
+        <div className="lg:hidden w-full max-w-full bg-[#04235c] border-b-2 border-[#e4bd5d] shadow-2xl px-3 py-3 grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeRoute === item.id;

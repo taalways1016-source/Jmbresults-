@@ -50,7 +50,7 @@ export function Footer({ settings, onNavigate }: FooterProps) {
         <circle cx="24" cy="96" r="10" fill="none" stroke="currentColor" strokeWidth="1.5" />
       </svg>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="relative w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
         <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-6 text-center md:text-left">
           {/* Left: Copyright & Site Links */}
           <div className="space-y-1.5">
@@ -86,12 +86,15 @@ export function Footer({ settings, onNavigate }: FooterProps) {
           </div>
 
           {/* Center: Exact Official Urdu Tagline with Golden Ornamental Rules */}
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#e4bd5d]" aria-hidden="true" />
-            <span dir="rtl" className="font-urdu-tight text-2xl sm:text-3xl font-bold text-[#ffe799] drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 min-w-0">
+            <span className="h-[2px] w-6 sm:w-12 shrink-0 bg-gradient-to-r from-transparent to-[#e4bd5d]" aria-hidden="true" />
+            <span
+              dir="rtl"
+              className="jmb-tagline-single font-urdu-tight text-xl min-[360px]:text-2xl lg:text-3xl font-bold text-[#ffe799] drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
+            >
               {settings.tagline}
             </span>
-            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#e4bd5d]" aria-hidden="true" />
+            <span className="h-[2px] w-6 sm:w-12 shrink-0 bg-gradient-to-l from-transparent to-[#e4bd5d]" aria-hidden="true" />
           </div>
 
           {/* Right: Institutional Branding + Crest */}
