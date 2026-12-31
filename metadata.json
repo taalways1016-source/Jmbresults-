@@ -1,0 +1,6 @@
+{
+  "name": "JMB Results",
+  "description": "Official online examination result portal for Jamiah Muhammadia Badaria (علم، عمل، اصلاح). Check results, trace academic records, verify QR result cards, view gazettes and position holders, and download official green-and-gold Urdu result cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

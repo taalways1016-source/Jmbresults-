@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Cinzel', 'Plus Jakarta Sans', serif;
+    --font-urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(180deg, #dff1ff 0%, #c8e5ff 36%, #e7f4ff 100%);
+    color: #07224d;
+  }
+
+  .dark body,
+  html.dark body {
+    background: radial-gradient(circle at 50% 0%, #0d4596 0%, #041d4d 45%, #020e29 100%);
+    color: #e8f4ff;
+  }
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.05;
+  letter-spacing: 0;
+}
+
+.font-urdu-tight {
+  font-family: var(--font-urdu);
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Electric Blue Islamic Glassmorphism Tokens */
+.jmb-canvas {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.28), transparent 34%),
+    radial-gradient(circle at 88% 24%, rgba(37, 99, 235, 0.22), transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.2), transparent 40%),
+    linear-gradient(180deg, #74bfff 0%, #b9e0ff 28%, #0a4b9e 68%, #032054 100%);
+}
+
+html.dark .jmb-canvas {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.22), transparent 36%),
+    radial-gradient(circle at 88% 24%, rgba(30, 64, 175, 0.35), transparent 40%),
+    linear-gradient(180deg, #062863 0%, #041b47 38%, #02112e 100%);
+}
+
+/* Subtle Islamic Geometric Lattice Overlay */
+.islamic-geo-pattern {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(125, 211, 252, 0.08) 25%, transparent 25%, transparent 75%, rgba(125, 211, 252, 0.08) 75%),
+    linear-gradient(-45deg, rgba(125, 211, 252, 0.08) 25%, transparent 25%, transparent 75%, rgba(125, 211, 252, 0.08) 75%);
+  background-size: 28px 28px, 48px 48px, 48px 48px;
+}
+
+/* Royal Electric Blue Nav Bar */
+.jmb-navbar {
+  background: linear-gradient(180deg, #1b6fe0 0%, #0c47a3 48%, #062e75 100%);
+  border-top: 2px solid #8be0ff;
+  border-bottom: 2px solid #67d1ff;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Active Golden Tab */
+.jmb-nav-active {
+  background: linear-gradient(180deg, #ffe799 0%, #e6b647 52%, #b9821a 100%);
+  color: #062457;
+  border: 1px solid #fff3c4;
+  box-shadow: 0 2px 10px rgba(247, 217, 126, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Deep Navy Gold-Trimmed Glass Panel (Left Quote Card & Bottom Feature Tiles) */
+.jmb-navy-gold-card {
+  background: linear-gradient(180deg, #0b418e 0%, #05265e 58%, #031942 100%);
+  border: 2px solid #e4bd5d;
+  box-shadow:
+    0 0 0 1px rgba(103, 232, 249, 0.45),
+    0 10px 28px rgba(2, 18, 52, 0.55),
+    inset 0 1px 0 rgba(255, 243, 196, 0.4);
+}
+
+/* Luminous Sky-Blue Glass Search Panel */
+.jmb-glass-panel {
+  background: linear-gradient(180deg, rgba(226, 244, 255, 0.88) 0%, rgba(168, 217, 255, 0.78) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 2px rgba(56, 189, 248, 0.7),
+    0 0 24px rgba(56, 189, 248, 0.45),
+    0 14px 36px rgba(3, 29, 74, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+}
+
+html.dark .jmb-glass-panel {
+  background: linear-gradient(180deg, rgba(10, 48, 112, 0.86) 0%, rgba(5, 28, 72, 0.9) 100%);
+  border: 2px solid rgba(125, 211, 252, 0.75);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.45),
+    0 0 28px rgba(14, 165, 233, 0.35),
+    0 14px 36px rgba(0, 8, 28, 0.65),
+    inset 0 1px 0 rgba(186, 230, 253, 0.3);
+}
+
+/* Dark Navy Ornate Gold Ribbon Banner */
+.jmb-gold-ribbon {
+  background: linear-gradient(180deg, #0d4ca6 0%, #062b69 52%, #031c48 100%);
+  border: 2px solid #ecc667;
+  box-shadow: 0 4px 14px rgba(2, 18, 52, 0.45), inset 0 1px 0 rgba(255, 243, 196, 0.45);
+}
+
+/* Primary Electric-Blue Glowing CTA Button */
+.jmb-btn-primary {
+  background: linear-gradient(180deg, #1b72e8 0%, #084298 55%, #042561 100%);
+  color: #ffffff;
+  border: 2px solid #e6f4ff;
+  box-shadow:
+    0 0 0 2px rgba(228, 189, 93, 0.65),
+    0 0 20px rgba(34, 211, 238, 0.65),
+    0 8px 20px rgba(2, 19, 54, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.jmb-btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.jmb-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Gold CTA Button */
+.jmb-btn-gold {
+  background: linear-gradient(180deg, #ffe799 0%, #e0af3e 55%, #b37c16 100%);
+  color: #05204d;
+  border: 2px solid #fff6d1;
+  box-shadow: 0 4px 16px rgba(224, 175, 62, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.jmb-btn-gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Dark Navy Footer with Golden Glow */
+.jmb-footer {
+  background: linear-gradient(180deg, #063175 0%, #031e50 55%, #021336 100%);
+  border-top: 2px solid #e4bd5d;
+  box-shadow: 0 -2px 18px rgba(56, 189, 248, 0.4);
+}
+
+/* Official Result Card — ALWAYS Original Green & Gold Theme */
+.official-result-card {
+  background: radial-gradient(circle at 50% 45%, #fffbee 0%, #f7ecc7 65%, #eedca0 100%);
+  color: #111810;
+  color-scheme: light;
+}
+
+.official-card-green-frame {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(16, 118, 42, 0.35), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(12, 92, 32, 0.35), transparent 45%),
+    repeating-linear-gradient(45deg, rgba(255, 215, 102, 0.04) 0px, rgba(255, 215, 102, 0.04) 8px, transparent 8px, transparent 16px),
+    linear-gradient(180deg, #024a16 0%, #01330e 50%, #01250a 100%);
+}
+
+.official-card-emerald-banner {
+  background: linear-gradient(180deg, #066320 0%, #024113 55%, #012b0c 100%);
+  border: 2.5px solid #e6c253;
+  box-shadow: 0 3px 10px rgba(0, 28, 8, 0.45), inset 0 1px 0 rgba(255, 244, 198, 0.45);
+}
+
+.official-card-gold-border {
+  border: 2.5px solid #cfa230;
+  box-shadow: inset 0 0 0 1.5px #054718, 0 2px 8px rgba(0, 30, 8, 0.18);
+}
+
+/* Smooth Print Layout for Official Result Card */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-result-card,
+  #printable-result-card * {
+    visibility: visible;
+  }
+  #printable-result-card {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* Hide scrollbars nicely on nav strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

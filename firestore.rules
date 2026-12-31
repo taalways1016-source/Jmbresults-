@@ -1,0 +1,478 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Global Hardened Helpers
+    // ------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 180 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'tawrk389@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
+      );
+    }
+
+    function isStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidNum(val, minVal, maxVal) {
+      return val is number && val >= minVal && val <= maxVal;
+    }
+
+    function isBoundedList(val, maxLen) {
+      return val is list && val.size() <= maxLen;
+    }
+
+    // ------------------------------------------------------------------
+    // Validation Blueprints
+    // ------------------------------------------------------------------
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isStr(data.email, 3, 200)
+        && isStr(data.displayName, 1, 120)
+        && (data.role in ['super_admin', 'admin', 'editor'])
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll(['siteName', 'institutionEn', 'institutionUr', 'tagline', 'regFormatPrefix', 'regSeqPadding', 'nextRegSeq', 'nextRollSeq', 'updatedAt'])
+        && data.keys().hasOnly(['siteName', 'institutionEn', 'institutionUr', 'tagline', 'regFormatPrefix', 'regSeqPadding', 'nextRegSeq', 'nextRollSeq', 'contactEmail', 'contactPhone', 'address', 'addressUr', 'principalName', 'principalSignatureUrl', 'teacherSignatureUrl', 'customCrestUrl', 'updatedAt'])
+        && isStr(data.siteName, 1, 80)
+        && isStr(data.institutionEn, 1, 120)
+        && isStr(data.institutionUr, 1, 120)
+        && isStr(data.tagline, 1, 80)
+        && isStr(data.regFormatPrefix, 1, 20)
+        && isValidNum(data.regSeqPadding, 1, 10)
+        && isValidNum(data.nextRegSeq, 1, 99999999)
+        && isValidNum(data.nextRollSeq, 1, 99999999)
+        && isOptStr(data, 'contactEmail', 200)
+        && isOptStr(data, 'contactPhone', 60)
+        && isOptStr(data, 'address', 300)
+        && isOptStr(data, 'addressUr', 300)
+        && isOptStr(data, 'principalName', 120)
+        && isOptStr(data, 'principalSignatureUrl', 500)
+        && isOptStr(data, 'teacherSignatureUrl', 500)
+        && isOptStr(data, 'customCrestUrl', 500)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSession(data) {
+      return data.keys().hasAll(['id', 'year', 'sessionName', 'sessionNameUr', 'passingPercentage', 'gradeRules', 'isActive', 'isPublished', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'year', 'sessionName', 'sessionNameUr', 'passingPercentage', 'gradeRules', 'isActive', 'isPublished', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidNum(data.year, 1990, 2100)
+        && isStr(data.sessionName, 1, 120)
+        && isStr(data.sessionNameUr, 1, 120)
+        && isValidNum(data.passingPercentage, 0, 100)
+        && isBoundedList(data.gradeRules, 20)
+        && data.isActive is bool
+        && data.isPublished is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClass(data) {
+      return data.keys().hasAll(['id', 'code', 'name', 'nameUr', 'order', 'defaultPassingMarks', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'code', 'name', 'nameUr', 'order', 'defaultPassingMarks', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isStr(data.code, 1, 40)
+        && isStr(data.name, 1, 120)
+        && isStr(data.nameUr, 1, 120)
+        && isValidNum(data.order, 0, 1000)
+        && isValidNum(data.defaultPassingMarks, 0, 1000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSubject(data) {
+      return data.keys().hasAll(['id', 'classId', 'name', 'nameUr', 'maxMarks', 'passingMarks', 'isOptional', 'order', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'classId', 'name', 'nameUr', 'maxMarks', 'passingMarks', 'isOptional', 'order', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.classId)
+        && isStr(data.name, 1, 120)
+        && isStr(data.nameUr, 1, 120)
+        && isValidNum(data.maxMarks, 1, 1000)
+        && isValidNum(data.passingMarks, 0, 1000)
+        && data.isOptional is bool
+        && isValidNum(data.order, 0, 1000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudent(data) {
+      return data.keys().hasAll(['id', 'registrationNumber', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'dateOfBirth', 'district', 'districtUr', 'classId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'registrationNumber', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'dateOfBirth', 'district', 'districtUr', 'classId', 'contactPhone', 'address', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isStr(data.registrationNumber, 1, 60)
+        && isStr(data.studentName, 1, 120)
+        && isStr(data.studentNameUr, 1, 120)
+        && isStr(data.fatherName, 1, 120)
+        && isStr(data.fatherNameUr, 1, 120)
+        && isStr(data.dateOfBirth, 4, 20)
+        && isStr(data.district, 1, 80)
+        && isStr(data.districtUr, 1, 80)
+        && isValidId(data.classId)
+        && isOptStr(data, 'contactPhone', 40)
+        && isOptStr(data, 'address', 300)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRegistration(data) {
+      return data.keys().hasAll(['registrationNumber', 'studentId', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'classId', 'year', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['registrationNumber', 'studentId', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'classId', 'year', 'status', 'createdAt', 'updatedAt'])
+        && isStr(data.registrationNumber, 1, 60)
+        && isValidId(data.studentId)
+        && isStr(data.studentName, 1, 120)
+        && isStr(data.studentNameUr, 1, 120)
+        && isStr(data.fatherName, 1, 120)
+        && isStr(data.fatherNameUr, 1, 120)
+        && isValidId(data.classId)
+        && isValidNum(data.year, 1990, 2100)
+        && (data.status in ['active', 'archived'])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEntry(data) {
+      return data.keys().hasAll(['id', 'studentId', 'registrationNumber', 'sessionId', 'classId', 'year', 'rollNumber', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'studentId', 'registrationNumber', 'sessionId', 'classId', 'year', 'rollNumber', 'examCenter', 'examCenterUr', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.studentId)
+        && isStr(data.registrationNumber, 1, 60)
+        && isValidId(data.sessionId)
+        && isValidId(data.classId)
+        && isValidNum(data.year, 1990, 2100)
+        && isStr(data.rollNumber, 1, 40)
+        && isOptStr(data, 'examCenter', 120)
+        && isOptStr(data, 'examCenterUr', 120)
+        && (data.status in ['enrolled', 'marks_entered', 'published', 'withheld'])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidResult(data) {
+      return data.keys().hasAll(['id', 'entryId', 'studentId', 'registrationNumber', 'rollNumber', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'district', 'districtUr', 'sessionId', 'sessionName', 'sessionNameUr', 'year', 'classId', 'className', 'classNameUr', 'subjects', 'totalMaxMarks', 'totalObtainedMarks', 'overallPercentage', 'grade', 'gradeUr', 'status', 'verificationCode', 'isPublished', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'entryId', 'studentId', 'registrationNumber', 'rollNumber', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'district', 'districtUr', 'sessionId', 'sessionName', 'sessionNameUr', 'year', 'classId', 'className', 'classNameUr', 'examCenter', 'examCenterUr', 'subjects', 'totalMaxMarks', 'totalObtainedMarks', 'overallPercentage', 'grade', 'gradeUr', 'status', 'verificationCode', 'isPublished', 'publishedAt', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.entryId)
+        && isValidId(data.studentId)
+        && isStr(data.registrationNumber, 1, 60)
+        && isStr(data.rollNumber, 1, 40)
+        && isStr(data.studentName, 1, 120)
+        && isStr(data.studentNameUr, 1, 120)
+        && isStr(data.fatherName, 1, 120)
+        && isStr(data.fatherNameUr, 1, 120)
+        && isStr(data.district, 1, 80)
+        && isStr(data.districtUr, 1, 80)
+        && isValidId(data.sessionId)
+        && isStr(data.sessionName, 1, 120)
+        && isStr(data.sessionNameUr, 1, 120)
+        && isValidNum(data.year, 1990, 2100)
+        && isValidId(data.classId)
+        && isStr(data.className, 1, 120)
+        && isStr(data.classNameUr, 1, 120)
+        && isOptStr(data, 'examCenter', 120)
+        && isOptStr(data, 'examCenterUr', 120)
+        && isBoundedList(data.subjects, 40)
+        && isValidNum(data.totalMaxMarks, 0, 50000)
+        && isValidNum(data.totalObtainedMarks, 0, 50000)
+        && isValidNum(data.overallPercentage, 0, 100)
+        && isStr(data.grade, 1, 60)
+        && isStr(data.gradeUr, 1, 60)
+        && (data.status in ['PASS', 'FAIL'])
+        && isValidId(data.verificationCode)
+        && data.isPublished is bool
+        && (!('publishedAt' in data) || data.publishedAt == null || data.publishedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTrace(data) {
+      return data.keys().hasAll(['traceHash', 'resultId', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'registrationNumber', 'rollNumber', 'className', 'classNameUr', 'sessionName', 'sessionNameUr', 'year', 'status', 'isPublished', 'updatedAt'])
+        && data.keys().hasOnly(['traceHash', 'resultId', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'registrationNumber', 'rollNumber', 'className', 'classNameUr', 'sessionName', 'sessionNameUr', 'year', 'examCenter', 'status', 'isPublished', 'updatedAt'])
+        && isStr(data.traceHash, 16, 128) && data.traceHash.matches('^[a-f0-9]+$')
+        && isValidId(data.resultId)
+        && isStr(data.studentName, 1, 120)
+        && isStr(data.studentNameUr, 1, 120)
+        && isStr(data.fatherName, 1, 120)
+        && isStr(data.fatherNameUr, 1, 120)
+        && isStr(data.registrationNumber, 1, 60)
+        && isStr(data.rollNumber, 1, 40)
+        && isStr(data.className, 1, 120)
+        && isStr(data.classNameUr, 1, 120)
+        && isStr(data.sessionName, 1, 120)
+        && isStr(data.sessionNameUr, 1, 120)
+        && isValidNum(data.year, 1990, 2100)
+        && isOptStr(data, 'examCenter', 120)
+        && (data.status in ['PASS', 'FAIL'])
+        && data.isPublished is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVerification(data) {
+      return data.keys().hasAll(['verificationCode', 'resultId', 'studentName', 'studentNameUr', 'fatherNameUr', 'registrationNumber', 'rollNumber', 'className', 'classNameUr', 'sessionName', 'sessionNameUr', 'year', 'totalMaxMarks', 'totalObtainedMarks', 'overallPercentage', 'grade', 'gradeUr', 'status', 'isPublished', 'updatedAt'])
+        && data.keys().hasOnly(['verificationCode', 'resultId', 'studentName', 'studentNameUr', 'fatherNameUr', 'registrationNumber', 'rollNumber', 'className', 'classNameUr', 'sessionName', 'sessionNameUr', 'year', 'totalMaxMarks', 'totalObtainedMarks', 'overallPercentage', 'grade', 'gradeUr', 'status', 'isPublished', 'publishedAt', 'updatedAt'])
+        && isValidId(data.verificationCode)
+        && isValidId(data.resultId)
+        && isStr(data.studentName, 1, 120)
+        && isStr(data.studentNameUr, 1, 120)
+        && isStr(data.fatherNameUr, 1, 120)
+        && isStr(data.registrationNumber, 1, 60)
+        && isStr(data.rollNumber, 1, 40)
+        && isStr(data.className, 1, 120)
+        && isStr(data.classNameUr, 1, 120)
+        && isStr(data.sessionName, 1, 120)
+        && isStr(data.sessionNameUr, 1, 120)
+        && isValidNum(data.year, 1990, 2100)
+        && isValidNum(data.totalMaxMarks, 0, 50000)
+        && isValidNum(data.totalObtainedMarks, 0, 50000)
+        && isValidNum(data.overallPercentage, 0, 100)
+        && isStr(data.grade, 1, 60)
+        && isStr(data.gradeUr, 1, 60)
+        && (data.status in ['PASS', 'FAIL'])
+        && data.isPublished is bool
+        && (!('publishedAt' in data) || data.publishedAt == null || data.publishedAt is timestamp)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGazette(data) {
+      return data.keys().hasAll(['id', 'title', 'titleUr', 'sessionId', 'sessionName', 'year', 'totalCandidates', 'isPublished', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'title', 'titleUr', 'sessionId', 'sessionName', 'classId', 'className', 'year', 'fileUrl', 'totalCandidates', 'isPublished', 'publishedAt', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isStr(data.title, 1, 180)
+        && isStr(data.titleUr, 1, 180)
+        && isValidId(data.sessionId)
+        && isStr(data.sessionName, 1, 120)
+        && isOptStr(data, 'classId', 128)
+        && isOptStr(data, 'className', 120)
+        && isValidNum(data.year, 1990, 2100)
+        && isOptStr(data, 'fileUrl', 500)
+        && isValidNum(data.totalCandidates, 0, 100000)
+        && data.isPublished is bool
+        && (!('publishedAt' in data) || data.publishedAt == null || data.publishedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPositionHolder(data) {
+      return data.keys().hasAll(['id', 'studentName', 'studentNameUr', 'fatherNameUr', 'className', 'classNameUr', 'sessionName', 'year', 'position', 'rollNumber', 'totalMarks', 'obtainedMarks', 'percentage', 'gradeUr', 'isPublished', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'resultId', 'studentName', 'studentNameUr', 'fatherNameUr', 'classId', 'className', 'classNameUr', 'sessionName', 'year', 'position', 'rollNumber', 'totalMarks', 'obtainedMarks', 'percentage', 'gradeUr', 'isPublished', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isOptStr(data, 'resultId', 180)
+        && isOptStr(data, 'classId', 128)
+        && isStr(data.studentName, 1, 120)
+        && isStr(data.studentNameUr, 1, 120)
+        && isStr(data.fatherNameUr, 1, 120)
+        && isStr(data.className, 1, 120)
+        && isStr(data.classNameUr, 1, 120)
+        && isStr(data.sessionName, 1, 120)
+        && isValidNum(data.year, 1990, 2100)
+        && isValidNum(data.position, 1, 20)
+        && isStr(data.rollNumber, 1, 40)
+        && isValidNum(data.totalMarks, 1, 50000)
+        && isValidNum(data.obtainedMarks, 0, 50000)
+        && isValidNum(data.percentage, 0, 100)
+        && isStr(data.gradeUr, 1, 60)
+        && data.isPublished is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotice(data) {
+      return data.keys().hasAll(['id', 'title', 'titleUr', 'body', 'bodyUr', 'category', 'isPublished', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'title', 'titleUr', 'body', 'bodyUr', 'category', 'isPublished', 'publishedAt', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isStr(data.title, 1, 200)
+        && isStr(data.titleUr, 1, 200)
+        && isStr(data.body, 1, 2000)
+        && isStr(data.bodyUr, 1, 2000)
+        && (data.category in ['announcement', 'result', 'schedule', 'notice'])
+        && data.isPublished is bool
+        && (!('publishedAt' in data) || data.publishedAt == null || data.publishedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'actorUid', 'actorEmail', 'action', 'entity', 'entityId', 'details', 'createdAt'])
+        && data.keys().hasOnly(['id', 'actorUid', 'actorEmail', 'action', 'entity', 'entityId', 'details', 'createdAt'])
+        && isValidId(data.id)
+        && data.actorUid == request.auth.uid
+        && isStr(data.actorEmail, 1, 200)
+        && isStr(data.action, 1, 80)
+        && isStr(data.entity, 1, 60)
+        && isStr(data.entityId, 1, 180)
+        && isStr(data.details, 0, 1000)
+        && data.createdAt == request.time;
+    }
+
+    // ------------------------------------------------------------------
+    // Collection Rules
+    // ------------------------------------------------------------------
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isVerifiedEmail() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) && isAdmin() && isValidAdmin(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(uid) && isAdmin() && isValidAdmin(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'role', 'active', 'updatedAt']);
+      allow delete: if isValidId(uid) && isBootstrapAdmin() && uid != request.auth.uid;
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'portal';
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId) && settingId == 'portal' && isAdmin() && isValidSettings(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) && settingId == 'portal' && isAdmin() && isValidSettings(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['siteName', 'institutionEn', 'institutionUr', 'tagline', 'regFormatPrefix', 'regSeqPadding', 'nextRegSeq', 'nextRollSeq', 'contactEmail', 'contactPhone', 'address', 'addressUr', 'principalName', 'principalSignatureUrl', 'teacherSignatureUrl', 'customCrestUrl', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /examination_sessions/{sessionId} {
+      allow get: if isValidId(sessionId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isValidId(sessionId) && isAdmin() && isValidSession(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(sessionId) && isAdmin() && isValidSession(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['year', 'sessionName', 'sessionNameUr', 'passingPercentage', 'gradeRules', 'isActive', 'isPublished', 'updatedAt']);
+      allow delete: if isValidId(sessionId) && isAdmin();
+    }
+
+    match /classes/{classId} {
+      allow get: if isValidId(classId);
+      allow list: if true;
+      allow create: if isValidId(classId) && isAdmin() && isValidClass(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(classId) && isAdmin() && isValidClass(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['code', 'name', 'nameUr', 'order', 'defaultPassingMarks', 'updatedAt']);
+      allow delete: if isValidId(classId) && isAdmin();
+    }
+
+    match /subjects/{subjectId} {
+      allow get: if isValidId(subjectId);
+      allow list: if true;
+      allow create: if isValidId(subjectId) && isAdmin() && isValidSubject(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(subjectId) && isAdmin() && isValidSubject(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['classId', 'name', 'nameUr', 'maxMarks', 'passingMarks', 'isOptional', 'order', 'updatedAt']);
+      allow delete: if isValidId(subjectId) && isAdmin();
+    }
+
+    // Protected PII: strictly Admin only
+    match /students/{studentId} {
+      allow get: if isValidId(studentId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(studentId) && isAdmin() && isValidStudent(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(studentId) && isAdmin() && isValidStudent(incoming()) && incoming().createdAt == existing().createdAt && incoming().registrationNumber == existing().registrationNumber && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'dateOfBirth', 'district', 'districtUr', 'classId', 'contactPhone', 'address', 'updatedAt']);
+      allow delete: if isValidId(studentId) && isAdmin();
+    }
+
+    // Unique permanent registration registry: Admin only
+    match /registrations/{registrationId} {
+      allow get: if isValidId(registrationId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(registrationId) && isAdmin() && isValidRegistration(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(registrationId) && isAdmin() && isValidRegistration(incoming()) && incoming().createdAt == existing().createdAt && incoming().registrationNumber == existing().registrationNumber && incoming().studentId == existing().studentId && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'classId', 'year', 'status', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Exam entries / Roll number assignments: Admin only
+    match /examination_entries/{entryId} {
+      allow get: if isValidId(entryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(entryId) && isAdmin() && isValidEntry(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(entryId) && isAdmin() && isValidEntry(incoming()) && incoming().createdAt == existing().createdAt && incoming().studentId == existing().studentId && incoming().registrationNumber == existing().registrationNumber && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['sessionId', 'classId', 'year', 'rollNumber', 'examCenter', 'examCenterUr', 'status', 'updatedAt']);
+      allow delete: if isValidId(entryId) && isAdmin();
+    }
+
+    // Results: unpublished results are NEVER publicly visible!
+    match /results/{resultId} {
+      allow get: if isValidId(resultId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isValidId(resultId) && isAdmin() && isValidResult(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(resultId) && isAdmin() && isValidResult(incoming()) && incoming().createdAt == existing().createdAt && incoming().entryId == existing().entryId && incoming().studentId == existing().studentId && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['registrationNumber', 'rollNumber', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'district', 'districtUr', 'sessionId', 'sessionName', 'sessionNameUr', 'year', 'classId', 'className', 'classNameUr', 'examCenter', 'examCenterUr', 'subjects', 'totalMaxMarks', 'totalObtainedMarks', 'overallPercentage', 'grade', 'gradeUr', 'status', 'verificationCode', 'isPublished', 'publishedAt', 'updatedAt']);
+      allow delete: if isValidId(resultId) && isAdmin();
+    }
+
+    // SHA-256 keyed Trace Your Record index: exact get ONLY (blocks scraping/enumeration)
+    match /trace_index/{traceHash} {
+      allow get: if isValidId(traceHash) && (existing().isPublished == true || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(traceHash) && isAdmin() && isValidTrace(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(traceHash) && isAdmin() && isValidTrace(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['resultId', 'studentName', 'studentNameUr', 'fatherName', 'fatherNameUr', 'registrationNumber', 'rollNumber', 'className', 'classNameUr', 'sessionName', 'sessionNameUr', 'year', 'examCenter', 'status', 'isPublished', 'updatedAt']);
+      allow delete: if isValidId(traceHash) && isAdmin();
+    }
+
+    // QR Code Verification Receipts: exact get ONLY for public
+    match /result_verifications/{verificationCode} {
+      allow get: if isValidId(verificationCode) && (existing().isPublished == true || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(verificationCode) && isAdmin() && isValidVerification(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(verificationCode) && isAdmin() && isValidVerification(incoming()) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['resultId', 'studentName', 'studentNameUr', 'fatherNameUr', 'registrationNumber', 'rollNumber', 'className', 'classNameUr', 'sessionName', 'sessionNameUr', 'year', 'totalMaxMarks', 'totalObtainedMarks', 'overallPercentage', 'grade', 'gradeUr', 'status', 'isPublished', 'publishedAt', 'updatedAt']);
+      allow delete: if isValidId(verificationCode) && isAdmin();
+    }
+
+    match /gazettes/{gazetteId} {
+      allow get: if isValidId(gazetteId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isValidId(gazetteId) && isAdmin() && isValidGazette(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(gazetteId) && isAdmin() && isValidGazette(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'titleUr', 'sessionId', 'sessionName', 'classId', 'className', 'year', 'fileUrl', 'totalCandidates', 'isPublished', 'publishedAt', 'updatedAt']);
+      allow delete: if isValidId(gazetteId) && isAdmin();
+    }
+
+    match /position_holders/{holderId} {
+      allow get: if isValidId(holderId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isValidId(holderId) && isAdmin() && isValidPositionHolder(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(holderId) && isAdmin() && isValidPositionHolder(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['resultId', 'studentName', 'studentNameUr', 'fatherNameUr', 'classId', 'className', 'classNameUr', 'sessionName', 'year', 'position', 'rollNumber', 'totalMarks', 'obtainedMarks', 'percentage', 'gradeUr', 'isPublished', 'updatedAt']);
+      allow delete: if isValidId(holderId) && isAdmin();
+    }
+
+    match /notices/{noticeId} {
+      allow get: if isValidId(noticeId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isValidId(noticeId) && isAdmin() && isValidNotice(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(noticeId) && isAdmin() && isValidNotice(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'titleUr', 'body', 'bodyUr', 'category', 'isPublished', 'publishedAt', 'updatedAt']);
+      allow delete: if isValidId(noticeId) && isAdmin();
+    }
+
+    // Immutable Audit Logs: Admin can read and append, never alter or delete
+    match /audit_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+  }
+}
