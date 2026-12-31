@@ -76,32 +76,32 @@ export function HeaderBanner({
         />
 
         {/* Top-Right Compact Theme Toggle & Mobile Menu Button */}
-        <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-4 lg:py-4">
-          <div className="flex items-center justify-between gap-4">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-3.5 lg:py-4">
+          <div className="flex items-center justify-between gap-3 sm:gap-4">
             {/* Institutional Identity Lockup */}
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className="flex items-center gap-3 sm:gap-5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl"
+              className="flex items-center gap-2.5 sm:gap-4 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl min-w-0"
             >
               <OfficialCrest src={settings.customCrestUrl} size="lg" />
 
-              <div className="flex flex-col lg:flex-row lg:items-center lg:gap-6">
+              <div className="flex flex-col lg:flex-row lg:items-center lg:gap-5 min-w-0">
                 {/* English Identity + Ornate Tagline Ribbon */}
-                <div className="flex flex-col items-start">
-                  <div className="font-display font-bold text-[#072a66] dark:text-white leading-tight tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.8)] dark:drop-shadow-[0_2px_8px_rgba(0,12,40,0.8)]">
-                    <span className="block text-xl sm:text-3xl lg:text-[2.1rem]">
+                <div className="flex flex-col items-start min-w-0">
+                  <div className="font-display font-bold text-[#072a66] dark:text-white leading-snug tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.8)] dark:drop-shadow-[0_2px_8px_rgba(0,12,40,0.8)]">
+                    <span className="block text-xl sm:text-3xl lg:text-[2.15rem] truncate">
                       {settings.siteName}
                     </span>
-                    <span className="block text-xs sm:text-sm font-sans font-semibold text-[#0b3e91] dark:text-sky-200 mt-0.5">
+                    <span className="block text-xs sm:text-sm font-semibold text-[#0b3e91] dark:text-sky-200 leading-normal">
                       {settings.institutionEn}
                     </span>
                   </div>
                   <div
                     dir="rtl"
-                    className="jmb-gold-ribbon mt-2 px-5 py-0.5 rounded-full inline-flex items-center justify-center"
+                    className="jmb-gold-ribbon mt-1.5 px-4 sm:px-5 py-0.5 rounded-full inline-flex items-center justify-center"
                   >
-                    <span className="font-urdu-tight text-sm sm:text-base font-bold text-[#ffeaa3] tracking-normal">
+                    <span className="font-urdu-tight text-sm sm:text-base font-bold text-[#ffeaa3]">
                       {settings.tagline}
                     </span>
                   </div>
@@ -151,10 +151,10 @@ export function HeaderBanner({
         </div>
       </header>
 
-      {/* Glossy Electric Royal-Blue Navigation Bar (Desktop & Scrollable Tablet) */}
+      {/* Glossy Electric Royal-Blue Navigation Bar (Desktop & Laptop) */}
       <nav aria-label="Primary Navigation" className="jmb-navbar hidden lg:block sticky top-0 z-40">
-        <div className="max-w-[1440px] mx-auto px-3 xl:px-6">
-          <div className="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar py-1">
+        <div className="max-w-7xl mx-auto px-3 lg:px-4">
+          <div className="flex flex-wrap xl:flex-nowrap items-center justify-center gap-1 py-1.5">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeRoute === item.id;
@@ -164,7 +164,7 @@ export function HeaderBanner({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg text-[12px] xl:text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13px] font-semibold leading-snug transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? 'jmb-nav-active'
                       : 'text-white/95 hover:text-[#ffe799] hover:bg-white/10'

@@ -383,7 +383,7 @@ export function AdminPanel({
   ];
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div className="jmb-glass-panel rounded-2xl overflow-hidden">
         {/* Admin Header */}
         <div className="bg-gradient-to-r from-[#04235c] via-[#0b459e] to-[#04235c] px-5 py-4 border-b-2 border-[#e4bd5d] flex flex-wrap items-center justify-between gap-3 text-white">

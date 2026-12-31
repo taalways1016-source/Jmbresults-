@@ -139,16 +139,16 @@ export function HomePage({
   ];
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* PRIMARY 3-COLUMN HERO DASHBOARD (Matching Electric Blue Reference Layout) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* LEFT COLUMN: Inspirational Quran & Pedestal Navy-Gold Card */}
-        <div className="lg:col-span-3 jmb-navy-gold-card rounded-2xl p-4 flex flex-col items-center justify-between text-center relative overflow-hidden">
-          <div className="relative z-10 pt-2">
-            <span className="text-[#ffe073] text-3xl font-serif leading-none block" aria-hidden="true">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
+      {/* PRIMARY HERO DASHBOARD — Balanced across mobile, tablet, laptop & desktop */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5 items-stretch">
+        {/* LEFT ON XL DESKTOP: Inspirational Quran & Pedestal Navy-Gold Card */}
+        <div className="order-3 md:order-2 xl:order-1 xl:col-span-3 jmb-navy-gold-card rounded-2xl p-4 flex flex-col items-center justify-between text-center relative overflow-hidden">
+          <div className="relative z-10 pt-1">
+            <span className="text-[#ffe073] text-3xl leading-none block" aria-hidden="true">
               “
             </span>
-            <p className="font-display text-lg sm:text-xl font-bold text-[#fff3c4] leading-snug -mt-1">
+            <p className="font-display text-xl font-bold text-[#fff3c4] leading-snug -mt-1">
               Education for a
               <br />
               Better Tomorrow”
@@ -159,13 +159,13 @@ export function HomePage({
               src={QURAN_PEDESTAL_URL}
               alt="Open illuminated Quran on wooden rehal stand"
               referrerPolicy="no-referrer"
-              className="w-full h-56 lg:h-64 object-cover object-bottom"
+              className="w-full h-56 sm:h-60 xl:h-64 object-cover object-bottom"
             />
           </div>
         </div>
 
-        {/* CENTER COLUMN: Main Luminous Glass Result Search Card */}
-        <div className="lg:col-span-6 jmb-glass-panel rounded-2xl p-5 sm:p-7 relative overflow-hidden flex flex-col justify-between">
+        {/* CENTER ON XL / FIRST ON MOBILE & TABLET: Main Luminous Glass Result Search Card */}
+        <div className="order-1 md:order-1 md:col-span-2 xl:order-2 xl:col-span-6 jmb-glass-panel rounded-2xl p-5 sm:p-7 relative overflow-hidden flex flex-col justify-between">
           {/* Mosque Silhouette Watermark Background */}
           <img
             src={SEARCH_WATERMARK_URL}
@@ -298,7 +298,7 @@ export function HomePage({
         </div>
 
         {/* RIGHT COLUMN: Quick Links Glass Card */}
-        <div className="lg:col-span-3 jmb-glass-panel rounded-2xl overflow-hidden flex flex-col">
+        <div className="order-2 md:order-3 xl:order-3 xl:col-span-3 jmb-glass-panel rounded-2xl overflow-hidden flex flex-col">
           <div className="bg-gradient-to-b from-[#0d4aa3] to-[#05265e] px-4 py-3 flex items-center gap-2 border-b-2 border-[#e4bd5d]">
             <Star className="w-5 h-5 text-[#ffe073] fill-[#ffe073] shrink-0" />
             <h2 className="text-base font-bold text-[#ffe799]">Quick Links</h2>
@@ -326,8 +326,8 @@ export function HomePage({
         </div>
       </div>
 
-      {/* 4 BOTTOM FEATURE TILES (Matching Reference Screenshot Exactly) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 4 BOTTOM FEATURE TILES (Matching Reference Screenshot) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {featureTiles.map((tile) => {
           const Icon = tile.icon;
           return (
