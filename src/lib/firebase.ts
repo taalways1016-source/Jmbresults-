@@ -78,7 +78,7 @@ export async function testConnection(): Promise<boolean> {
 }
 
 export const BOOTSTRAP_ADMIN_EMAIL = 'tawrk389@gmail.com';
-export const DEFAULT_CREST_URL = '/src/assets/images/jmb_official_crest_1798723191728.jpg';
+export const DEFAULT_CREST_URL = '/assets/aistudio/jmb_logo_transparent.png';
 export const HEADER_BLUE_MOSQUE_URL = '/src/assets/images/header_blue_mosque_sky_1798723192068.jpg';
 export const RESULT_GREEN_MOSQUE_URL = '/src/assets/images/result_green_mosque_sky_1798723191984.jpg';
 export const SEARCH_WATERMARK_URL = '/src/assets/images/search_mosque_watermark_1798723193680.jpg';

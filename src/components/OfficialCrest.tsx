@@ -19,36 +19,23 @@ export function OfficialCrest({
   src,
   size = 'lg',
   className = '',
-  showRibbonText = true,
 }: OfficialCrestProps) {
   const [errored, setErrored] = useState(false);
   const crestSrc = src && src.trim().length > 0 && !errored ? src : DEFAULT_CREST_URL;
 
   return (
     <div
-      className={`relative shrink-0 inline-flex items-center justify-center rounded-full select-none ${SIZE_MAP[size]} ${className}`}
+      className={`relative shrink-0 inline-flex items-center justify-center select-none ${SIZE_MAP[size]} ${className}`}
       aria-label="Jamiah Muhammadia Badaria Official Crest"
     >
       {!errored ? (
-        <>
-          <img
-            src={crestSrc}
-            alt="Jamiah Muhammadia Badaria Official Crest"
-            referrerPolicy="no-referrer"
-            onError={() => setErrored(true)}
-            className="w-full h-full object-contain rounded-full bg-white p-0.5 shadow-lg border-2 border-[#e4bd5d]"
-          />
-          {showRibbonText && (size === 'lg' || size === 'xl') && !src?.trim() && (
-            <div
-              dir="rtl"
-              className="pointer-events-none absolute inset-x-[12%] bottom-[13%] flex items-center justify-center"
-            >
-              <span className="font-urdu-tight text-[8px] sm:text-[10px] font-bold text-[#141414] leading-none tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
-                جامعہ محمدیہ بدریہ
-              </span>
-            </div>
-          )}
-        </>
+        <img
+          src={crestSrc}
+          alt="Jamiah Muhammadia Badaria Official Crest"
+          referrerPolicy="no-referrer"
+          onError={() => setErrored(true)}
+          className="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(0,20,50,0.35)]"
+        />
       ) : (
         <div className="w-full h-full rounded-full bg-gradient-to-b from-[#0b4ca6] to-[#041d4d] border-2 border-[#e4bd5d] flex flex-col items-center justify-center text-[#ffe799] shadow-lg p-1 text-center">
           <span className="font-display text-xs font-bold leading-none">JMB</span>
