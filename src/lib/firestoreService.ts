@@ -13,7 +13,7 @@ import {
   serverTimestamp,
   writeBatch,
   runTransaction,
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import {
   db,
   auth,

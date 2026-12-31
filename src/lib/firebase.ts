@@ -4,24 +4,22 @@ import {
   initializeFirestore,
   getFirestore,
   doc,
-  getDocFromServer,
+  getDoc,
   type Firestore,
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 
 // CRITICAL: Pass explicit firestoreDatabaseId from firebase-applet-config.json.
-// Use experimentalForceLongPolling so Firestore connects reliably inside
-// proxied/iframe browsers where WebChannel streaming can stall for 10s+.
+// Using firebase/firestore/lite avoids persistent WebChannel Listen streams
+// that trigger 10-second "Could not reach Cloud Firestore backend" timeouts
+// in proxied/iframe browsers while keeping full Auth, Rules, Transactions & Batches.
 function createDb(): Firestore {
   try {
     return initializeFirestore(
       app,
-      {
-        experimentalForceLongPolling: true,
-        ignoreUndefinedProperties: true,
-      },
+      { ignoreUndefinedProperties: true },
       firebaseConfig.firestoreDatabaseId
     );
   } catch {
@@ -88,11 +86,11 @@ export function handleFirestoreError(
 
 export async function testConnection(): Promise<boolean> {
   try {
-    await getDocFromServer(doc(db, 'settings', 'portal'));
+    await getDoc(doc(db, 'settings', 'portal'));
     return true;
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.warn('Firestore is temporarily offline or unreachable; retrying automatically.');
+    if (error instanceof Error && /offline|network|fetch/i.test(error.message)) {
+      console.warn('Firestore connection warning:', error.message);
       return false;
     }
     // Missing doc or permission denied still proves server reachability
